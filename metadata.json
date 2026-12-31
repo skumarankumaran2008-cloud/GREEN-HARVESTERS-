@@ -1,0 +1,6 @@
+{
+  "name": "GreenHarvest — Farmer Job Portal",
+  "description": "Connect farmers and skilled farm workers to post jobs, apply by location, track application status, and manage the portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

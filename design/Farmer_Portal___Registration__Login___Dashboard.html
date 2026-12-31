@@ -1,0 +1,824 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Portal — GreenHarvest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f335b6d8725b60a9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005127',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B6B3A',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#48654E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CAEBCD',
+        'on-secondary-container': '#1B3622',
+        'background': '#F7FAF3',
+        'on-background': '#181D18',
+        'surface': '#F7FAF3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5ED',
+        'surface-container': '#EBEFE8',
+        'surface-container-high': '#E0E4DD',
+        'on-surface': '#181D18',
+        'on-surface-variant': '#404940',
+        'outline': '#707A6F',
+        'outline-variant': '#BFC9BD',
+        'success': '#1C6C3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4FFCD',
+        'on-success-container': '#003919',
+        'warning': '#8C5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D4',
+        'on-warning-container': '#5C3500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-original-href="6d8c446f697ec636===../../css/styles.css">/* ==========================================================================
+   GreenHarvest — Farmer Job Portal Shared Stylesheet (css/styles.css)
+   Theme: Green & White Agriculture Theme
+   Fonts: Poppins (Headings), Lato (Body/Labels), Spline Sans Mono (Numbers)
+   ========================================================================== */
+
+:root {
+  --color-primary: #005127;
+  --color-primary-container: #1B6B3A;
+  --color-secondary: #48654E;
+  --color-secondary-container: #CAEBCD;
+  --color-surface: #F7FAF3;
+  --color-surface-card: #FFFFFF;
+  --color-surface-low: #F1F5ED;
+  --color-on-surface: #181D18;
+  --color-on-surface-variant: #404940;
+  --color-outline-variant: #BFC9BD;
+  --color-success: #1C6C3B;
+  --color-success-bg: #C4FFCD;
+  --color-warning: #8C5000;
+  --color-warning-bg: #FFF0D4;
+  --color-error: #BA1A1A;
+  --color-error-bg: #FFDAD6;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-full: 9999px;
+}
+
+/* Base reset & accessibility */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: 'Lato', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Ensure [hidden] always wins over flex/grid utilities */
+[hidden] {
+  display: none !important;
+}
+
+/* Material Symbols alignment */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Reusable card hover polish */
+.gh-card-hover {
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out, transform 120ms ease-out;
+}
+.gh-card-hover:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 14px rgba(0, 81, 39, 0.08);
+}
+
+/* Dialog backdrop styling */
+dialog::backdrop {
+  background-color: rgba(24, 29, 24, 0.55);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gh-card-hover {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body class="min-h-screen flex flex-col bg-surface text-on-surface font-body">
+
+  <!-- Shared Navigation Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="../home/Home.html" class="flex items-center gap-2.5 text-primary">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+        </span>
+        <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">GreenHarvest</span>
+      </a>
+
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-2">
+        <a href="../home/Home.html" class="px-4 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">Home</a>
+        <a href="../farmer/FarmerPortal.html" aria-current="page" class="px-4 py-2 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg">Farmer Portal</a>
+        <a href="../worker/WorkerPortal.html" class="px-4 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">Worker Portal</a>
+        <a href="../admin/AdminPanel.html" class="px-4 py-2 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">Admin</a>
+      </nav>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded text-on-surface hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <nav id="mobile-nav-menu" aria-label="Mobile navigation" hidden class="md:hidden border-t border-outline-variant bg-surface-container-lowest px-4 py-3 flex flex-col gap-1">
+      <a href="../home/Home.html" class="px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">Home</a>
+      <a href="../farmer/FarmerPortal.html" aria-current="page" class="px-4 py-2.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg">Farmer Portal</a>
+      <a href="../worker/WorkerPortal.html" class="px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">Worker Portal</a>
+      <a href="../admin/AdminPanel.html" class="px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">Admin</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 md:py-10">
+    <!-- Page Header & Mode Switcher -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Farmer Portal</h1>
+        <p class="font-body text-body-md text-on-surface-variant" id="farmer-subtitle">Logged in as Ramesh Patil (Green Valley Farm)</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="toggle-farmer-auth-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          <span id="toggle-farmer-auth-label">Login / Register</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Global Feedback Alert Banner -->
+    <div id="farmer-alert-banner" hidden></div>
+
+    <!-- SECTION A: Farmer Login & Registration -->
+    <section id="farmer-auth-section" hidden class="max-w-xl mx-auto bg-surface-container-lowest border border-outline-variant rounded-md p-6 sm:p-8 shadow-sm mb-10">
+      <div class="flex border-b border-outline-variant mb-6" role="tablist">
+        <button id="tab-farmer-login" type="button" role="tab" aria-selected="true" class="flex-1 pb-3 font-label text-label-lg text-primary border-b-2 border-primary">Farmer Login</button>
+        <button id="tab-farmer-register" type="button" role="tab" aria-selected="false" class="flex-1 pb-3 font-label text-label-lg text-on-surface-variant hover:text-on-surface">New Farmer Registration</button>
+      </div>
+
+      <!-- Farmer Login Form -->
+      <form id="farmer-login-form" novalidate class="flex flex-col gap-5">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Email or Phone Number</span>
+          <input id="f-login-email" type="text" placeholder="e.g. ramesh@greenvalley.in" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+          <span id="f-login-email-err" role="alert" hidden class="font-label text-label-sm text-error">Please enter your email or phone number.</span>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Password</span>
+          <input id="f-login-pass" type="password" placeholder="Enter your password" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+          <span id="f-login-pass-err" role="alert" hidden class="font-label text-label-sm text-error">Password must be at least 4 characters.</span>
+        </label>
+
+        <button type="submit" class="w-full py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors">
+          Login to Farmer Dashboard
+        </button>
+      </form>
+
+      <!-- Farmer Registration Form -->
+      <form id="farmer-register-form" novalidate hidden class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Full Name</span>
+          <input id="f-reg-name" type="text" placeholder="e.g. Ramesh Patil" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+          <span id="f-reg-name-err" role="alert" hidden class="font-label text-label-sm text-error">Please enter your full name.</span>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Farm Name</span>
+          <input id="f-reg-farm" type="text" placeholder="e.g. Green Valley Farm" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+          <span id="f-reg-farm-err" role="alert" hidden class="font-label text-label-sm text-error">Please enter your farm name.</span>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Village / City</span>
+            <input id="f-reg-loc" type="text" placeholder="e.g. Nashik" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+            <span id="f-reg-loc-err" role="alert" hidden class="font-label text-label-sm text-error">Location is required.</span>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Phone Number</span>
+            <input id="f-reg-phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+            <span id="f-reg-phone-err" role="alert" hidden class="font-label text-label-sm text-error">Enter a valid 10-digit phone number.</span>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Email Address</span>
+          <input id="f-reg-email" type="email" placeholder="you@farm.in" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+          <span id="f-reg-email-err" role="alert" hidden class="font-label text-label-sm text-error">Please enter a valid email address.</span>
+        </label>
+
+        <button type="submit" class="w-full py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors mt-2">
+          Register Farmer Account
+        </button>
+      </form>
+    </section>
+
+    <!-- SECTION B: Farmer Dashboard -->
+    <div id="farmer-dashboard-section" class="flex flex-col gap-10">
+      <!-- Top Metrics -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface-variant">Posted Jobs</span>
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">work</span>
+          </div>
+          <p id="stat-farmer-jobs" class="font-display text-display-lg text-primary tabular-nums">0</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface-variant">Total Applications</span>
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">group</span>
+          </div>
+          <p id="stat-farmer-apps" class="font-display text-display-lg text-primary tabular-nums">0</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface-variant">Accepted Workers</span>
+            <span class="material-symbols-outlined text-success text-[22px]" aria-hidden="true">check_circle</span>
+          </div>
+          <p id="stat-farmer-accepted" class="font-display text-display-lg text-success tabular-nums">0</p>
+        </article>
+      </section>
+
+      <!-- Post a New Job Form + My Posted Jobs -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Post Job Form -->
+        <section class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm">
+          <h2 class="font-headline text-headline-md text-on-surface mb-1">Post a Farm Job</h2>
+          <p class="font-body text-body-md text-on-surface-variant mb-6 text-balance">Fill in the job details so nearby workers can apply.</p>
+
+          <form id="post-job-form" novalidate class="flex flex-col gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Job Title</span>
+              <input id="job-title" type="text" placeholder="e.g. Sugarcane Harvesting" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+              <span id="job-title-err" role="alert" hidden class="font-label text-label-sm text-error">Please enter a job title.</span>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Location (Village / City)</span>
+              <input id="job-location" type="text" placeholder="e.g. Nashik" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+              <span id="job-location-err" role="alert" hidden class="font-label text-label-sm text-error">Please enter the farm location.</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">Daily Salary (₹)</span>
+                <input id="job-salary" type="number" min="100" placeholder="650" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                <span id="job-salary-err" role="alert" hidden class="font-label text-label-sm text-error">Enter a valid daily pay (min ₹100).</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">Workers Needed</span>
+                <input id="job-workers" type="number" min="1" placeholder="4" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                <span id="job-workers-err" role="alert" hidden class="font-label text-label-sm text-error">Enter at least 1 worker.</span>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Start Date</span>
+              <input id="job-date" type="date" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+              <span id="job-date-err" role="alert" hidden class="font-label text-label-sm text-error">Please choose a start date.</span>
+            </label>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors mt-2">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+              <span>Post Farm Job</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- My Posted Jobs List -->
+        <section class="lg:col-span-7 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">My Posted Jobs</h2>
+          </div>
+          <div id="farmer-jobs-list" class="flex flex-col gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+      </div>
+
+      <!-- View Applications Section -->
+      <section class="flex flex-col gap-4">
+        <div>
+          <h2 class="font-headline text-headline-md text-on-surface">Worker Applications</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Review workers who applied to your farm jobs and Accept or Reject their application.</p>
+        </div>
+
+        <div id="farmer-applications-container" data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-x-auto shadow-sm">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Delete Confirmation Modal -->
+  <dialog id="delete-confirm-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="delete-modal-title" aria-describedby="delete-modal-body" class="rounded-md bg-surface-container-lowest border border-outline-variant p-6 max-w-md w-full shadow-lg">
+    <header class="flex items-center gap-3 mb-3">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-error-container text-error">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">delete_forever</span>
+      </span>
+      <h2 id="delete-modal-title" class="font-title text-title-lg text-on-surface">Delete Job Posting?</h2>
+    </header>
+    <div id="delete-modal-body" class="mb-6">
+      <p class="font-body text-body-md text-on-surface-variant">Are you sure you want to delete this job posting? This action cannot be undone.</p>
+    </div>
+    <footer class="flex items-center justify-end gap-3">
+      <button id="cancel-delete-btn" type="button" class="px-5 py-2.5 rounded bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container transition-colors">Cancel</button>
+      <button id="confirm-delete-btn" type="button" class="px-5 py-2.5 rounded bg-error text-on-error font-label text-label-lg hover:opacity-90 transition-opacity">Yes, Delete</button>
+    </footer>
+  </dialog>
+
+  <footer class="bg-surface-container-lowest border-t border-outline-variant py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-on-surface-variant font-body text-body-md">
+      <span>GreenHarvest Farmer Job Portal — College Mini Project</span>
+      <div class="flex items-center gap-4">
+        <a href="../home/Home.html" class="hover:text-primary">Home</a>
+        <a href="../farmer/FarmerPortal.html" class="hover:text-primary">Farmer</a>
+        <a href="../worker/WorkerPortal.html" class="hover:text-primary">Worker</a>
+        <a href="../admin/AdminPanel.html" class="hover:text-primary">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-src="6bae33c240012235===../../js/app.js">/**
+ * GreenHarvest — Farmer Job Portal Shared JavaScript (js/app.js)
+ * Plain JavaScript using sample data and safe localStorage persistence.
+ * No backend, no AI features.
+ */
+
+(function (global) {
+  'use strict';
+
+  var STORAGE_KEY = 'greenharvest_portal_data_v1';
+
+  var DEFAULT_DATA = {
+    farmers: [
+      { id: 'F-101', name: 'Ramesh Patil', farmName: 'Green Valley Farm', location: 'Nashik, Maharashtra', phone: '9876543210', email: 'ramesh@greenvalley.in' },
+      { id: 'F-102', name: 'Savitri Devi', farmName: 'Sunrise Orchards', location: 'Pune, Maharashtra', phone: '9823456789', email: 'savitri@sunrise.in' },
+      { id: 'F-103', name: 'Harpreet Singh', farmName: 'Golden Wheat Acres', location: 'Ludhiana, Punjab', phone: '9811223344', email: 'harpreet@goldenwheat.in' }
+    ],
+    workers: [
+      { id: 'W-201', name: 'Suresh Kumar', skill: 'Harvesting & Sowing', location: 'Nashik, Maharashtra', phone: '9765432109', email: 'suresh.k@example.in' },
+      { id: 'W-202', name: 'Meena Kumari', skill: 'Fruit Picking & Packing', location: 'Pune, Maharashtra', phone: '9712345678', email: 'meena.k@example.in' },
+      { id: 'W-203', name: 'Vikram Yadav', skill: 'Irrigation & Tractor Work', location: 'Ludhiana, Punjab', phone: '9654321098', email: 'vikram.y@example.in' }
+    ],
+    jobs: [
+      { id: 'J-301', farmerId: 'F-101', farmerName: 'Ramesh Patil (Green Valley Farm)', title: 'Wheat Harvesting Helper', location: 'Nashik', salary: 650, date: '2027-01-15', workersNeeded: 4 },
+      { id: 'J-302', farmerId: 'F-102', farmerName: 'Savitri Devi (Sunrise Orchards)', title: 'Mango & Guava Picking', location: 'Pune', salary: 700, date: '2027-01-20', workersNeeded: 6 },
+      { id: 'J-303', farmerId: 'F-103', farmerName: 'Harpreet Singh (Golden Wheat Acres)', title: 'Drip Irrigation Setup', location: 'Ludhiana', salary: 800, date: '2027-01-25', workersNeeded: 3 },
+      { id: 'J-304', farmerId: 'F-101', farmerName: 'Ramesh Patil (Green Valley Farm)', title: 'Onion Planting Crew', location: 'Nashik', salary: 600, date: '2027-02-02', workersNeeded: 5 }
+    ],
+    applications: [
+      { id: 'A-401', jobId: 'J-301', jobTitle: 'Wheat Harvesting Helper', location: 'Nashik', salary: 650, workerId: 'W-201', workerName: 'Suresh Kumar', workerPhone: '9765432109', status: 'Pending' },
+      { id: 'A-402', jobId: 'J-302', jobTitle: 'Mango & Guava Picking', location: 'Pune', salary: 700, workerId: 'W-202', workerName: 'Meena Kumari', workerPhone: '9712345678', status: 'Accepted' },
+      { id: 'A-403', jobId: 'J-303', jobTitle: 'Drip Irrigation Setup', location: 'Ludhiana', salary: 800, workerId: 'W-203', workerName: 'Vikram Yadav', workerPhone: '9654321098', status: 'Rejected' }
+    ],
+    session: {
+      farmerLoggedIn: true,
+      farmerName: 'Ramesh Patil',
+      workerLoggedIn: true,
+      workerName: 'Suresh Kumar',
+      adminLoggedIn: true
+    }
+  };
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function loadData() {
+    try {
+      var raw = global.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        return JSON.parse(raw);
+      }
+    } catch (e) {
+      // Sandboxed preview fallback
+    }
+    return clone(DEFAULT_DATA);
+  }
+
+  function saveData(data) {
+    try {
+      global.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {
+      // Ignore storage errors in sandboxed iframes
+    }
+  }
+
+  function formatDate(isoDate) {
+    if (!isoDate) return '';
+    var parts = isoDate.split('-');
+    if (parts.length !== 3) return isoDate;
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var m = parseInt(parts[1], 10) - 1;
+    return parts[2] + ' ' + (months[m] || parts[1]) + ' ' + parts[0];
+  }
+
+  function getStatusBadgeHTML(status) {
+    if (status === 'Accepted') {
+      return '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span><span data-design-text-token="label-sm">Accepted</span></span>';
+    }
+    if (status === 'Rejected') {
+      return '<span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">cancel</span><span data-design-text-token="label-sm">Rejected</span></span>';
+    }
+    return '<span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span><span data-design-text-token="label-sm">Pending</span></span>';
+  }
+
+  function showBanner(containerId, type, message) {
+    var el = document.getElementById(containerId);
+    if (!el) return;
+    var isError = type === 'error';
+    var cls = isError
+      ? 'flex items-center justify-between gap-3 p-4 rounded-md bg-error-container text-on-error-container border border-error/30 mb-6'
+      : 'flex items-center justify-between gap-3 p-4 rounded-md bg-success-container text-on-success-container border border-success/30 mb-6';
+    var icon = isError ? 'error' : 'check_circle';
+    el.className = cls;
+    el.innerHTML =
+      '<div class="flex items-center gap-3">' +
+      '<span class="material-symbols-outlined text-[22px]" aria-hidden="true">' + icon + '</span>' +
+      '<span class="font-body text-body-md font-bold">' + escapeHTML(message) + '</span>' +
+      '</div>' +
+      '<button type="button" aria-label="Dismiss alert" class="p-1 rounded-full hover:bg-on-surface/10" onclick="this.parentElement.hidden=true">' +
+      '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>' +
+      '</button>';
+    el.hidden = false;
+  }
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function setupMobileMenu() {
+    var btn = document.getElementById('mobile-menu-btn');
+    var menu = document.getElementById('mobile-nav-menu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', function () {
+      var isHidden = menu.hidden;
+      menu.hidden = !isHidden;
+      btn.setAttribute('aria-expanded', String(isHidden));
+    });
+  }
+
+  global.GreenHarvest = {
+    loadData: loadData,
+    saveData: saveData,
+    formatDate: formatDate,
+    getStatusBadgeHTML: getStatusBadgeHTML,
+    showBanner: showBanner,
+    escapeHTML: escapeHTML,
+    setupMobileMenu: setupMobileMenu,
+    resetDemoData: function () {
+      var fresh = clone(DEFAULT_DATA);
+      saveData(fresh);
+      return fresh;
+    }
+  };
+})(window);
+</script>
+  <script>
+    (function () {
+      GreenHarvest.setupMobileMenu();
+      var state = GreenHarvest.loadData();
+      var pendingDeleteJobId = null;
+      var modal = document.getElementById('delete-confirm-modal');
+
+      // Auth / Dashboard toggle
+      var authSection = document.getElementById('farmer-auth-section');
+      var dashSection = document.getElementById('farmer-dashboard-section');
+      var toggleBtn = document.getElementById('toggle-farmer-auth-btn');
+      var toggleLabel = document.getElementById('toggle-farmer-auth-label');
+
+      toggleBtn.addEventListener('click', function () {
+        var showingAuth = !authSection.hidden;
+        authSection.hidden = showingAuth;
+        dashSection.hidden = !showingAuth;
+        toggleLabel.textContent = showingAuth ? 'Login / Register' : 'Back to Dashboard';
+      });
+
+      // Auth Tabs
+      var tabLogin = document.getElementById('tab-farmer-login');
+      var tabReg = document.getElementById('tab-farmer-register');
+      var loginForm = document.getElementById('farmer-login-form');
+      var regForm = document.getElementById('farmer-register-form');
+
+      tabLogin.addEventListener('click', function () {
+        loginForm.hidden = false;
+        regForm.hidden = true;
+        tabLogin.className = 'flex-1 pb-3 font-label text-label-lg text-primary border-b-2 border-primary';
+        tabReg.className = 'flex-1 pb-3 font-label text-label-lg text-on-surface-variant hover:text-on-surface';
+      });
+
+      tabReg.addEventListener('click', function () {
+        loginForm.hidden = true;
+        regForm.hidden = false;
+        tabReg.className = 'flex-1 pb-3 font-label text-label-lg text-primary border-b-2 border-primary';
+        tabLogin.className = 'flex-1 pb-3 font-label text-label-lg text-on-surface-variant hover:text-on-surface';
+      });
+
+      // Login Validation
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('f-login-email').value.trim();
+        var pass = document.getElementById('f-login-pass').value.trim();
+        document.getElementById('f-login-email-err').hidden = !!email;
+        document.getElementById('f-login-pass-err').hidden = pass.length >= 4;
+
+        if (!email || pass.length < 4) {
+          GreenHarvest.showBanner('farmer-alert-banner', 'error', 'Please fix the highlighted login fields.');
+          return;
+        }
+        state.session.farmerLoggedIn = true;
+        GreenHarvest.saveData(state);
+        authSection.hidden = true;
+        dashSection.hidden = false;
+        toggleLabel.textContent = 'Login / Register';
+        GreenHarvest.showBanner('farmer-alert-banner', 'success', 'Welcome back! You are logged in to the Farmer Dashboard.');
+      });
+
+      // Registration Validation
+      regForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('f-reg-name').value.trim();
+        var farm = document.getElementById('f-reg-farm').value.trim();
+        var loc = document.getElementById('f-reg-loc').value.trim();
+        var phone = document.getElementById('f-reg-phone').value.trim();
+        var email = document.getElementById('f-reg-email').value.trim();
+
+        var valid = true;
+        document.getElementById('f-reg-name-err').hidden = !!name; if (!name) valid = false;
+        document.getElementById('f-reg-farm-err').hidden = !!farm; if (!farm) valid = false;
+        document.getElementById('f-reg-loc-err').hidden = !!loc; if (!loc) valid = false;
+        document.getElementById('f-reg-phone-err').hidden = /^\d{10}$/.test(phone); if (!/^\d{10}$/.test(phone)) valid = false;
+        document.getElementById('f-reg-email-err').hidden = email.indexOf('@') > 0; if (email.indexOf('@') <= 0) valid = false;
+
+        if (!valid) {
+          GreenHarvest.showBanner('farmer-alert-banner', 'error', 'Please check all registration fields and try again.');
+          return;
+        }
+
+        var newFarmer = { id: 'F-' + Date.now().toString().slice(-3), name: name, farmName: farm, location: loc, phone: phone, email: email };
+        state.farmers.push(newFarmer);
+        state.session.farmerName = name;
+        GreenHarvest.saveData(state);
+        document.getElementById('farmer-subtitle').textContent = 'Logged in as ' + name + ' (' + farm + ')';
+        regForm.reset();
+        authSection.hidden = true;
+        dashSection.hidden = false;
+        toggleLabel.textContent = 'Login / Register';
+        GreenHarvest.showBanner('farmer-alert-banner', 'success', 'Farmer account registered successfully!');
+      });
+
+      // Post Job Validation & Submit
+      document.getElementById('post-job-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = document.getElementById('job-title').value.trim();
+        var loc = document.getElementById('job-location').value.trim();
+        var salary = parseInt(document.getElementById('job-salary').value, 10);
+        var workers = parseInt(document.getElementById('job-workers').value, 10);
+        var date = document.getElementById('job-date').value;
+
+        var valid = true;
+        document.getElementById('job-title-err').hidden = !!title; if (!title) valid = false;
+        document.getElementById('job-location-err').hidden = !!loc; if (!loc) valid = false;
+        document.getElementById('job-salary-err').hidden = !isNaN(salary) && salary >= 100; if (isNaN(salary) || salary < 100) valid = false;
+        document.getElementById('job-workers-err').hidden = !isNaN(workers) && workers >= 1; if (isNaN(workers) || workers < 1) valid = false;
+        document.getElementById('job-date-err').hidden = !!date; if (!date) valid = false;
+
+        if (!valid) {
+          GreenHarvest.showBanner('farmer-alert-banner', 'error', 'Please fill in all job posting fields correctly.');
+          return;
+        }
+
+        state.jobs.unshift({
+          id: 'J-' + Date.now().toString().slice(-3),
+          farmerId: 'F-101',
+          farmerName: state.session.farmerName + ' (Green Valley Farm)',
+          title: title,
+          location: loc,
+          salary: salary,
+          date: date,
+          workersNeeded: workers
+        });
+        GreenHarvest.saveData(state);
+        e.target.reset();
+        render();
+        GreenHarvest.showBanner('farmer-alert-banner', 'success', 'Job "' + title + '" posted successfully! Workers can now apply.');
+      });
+
+      // Modal Delete Actions
+      document.getElementById('cancel-delete-btn').addEventListener('click', function () {
+        pendingDeleteJobId = null;
+        modal.close();
+      });
+
+      document.getElementById('confirm-delete-btn').addEventListener('click', function () {
+        if (pendingDeleteJobId) {
+          state.jobs = state.jobs.filter(function (j) { return j.id !== pendingDeleteJobId; });
+          state.applications = state.applications.filter(function (a) { return a.jobId !== pendingDeleteJobId; });
+          GreenHarvest.saveData(state);
+          render();
+          GreenHarvest.showBanner('farmer-alert-banner', 'success', 'Job posting deleted.');
+        }
+        pendingDeleteJobId = null;
+        modal.close();
+      });
+
+      window.openDeleteJobModal = function (jobId) {
+        pendingDeleteJobId = jobId;
+        modal.showModal();
+      };
+
+      window.updateApplicationStatus = function (appId, newStatus) {
+        state.applications = state.applications.map(function (app) {
+          if (app.id === appId) app.status = newStatus;
+          return app;
+        });
+        GreenHarvest.saveData(state);
+        render();
+        GreenHarvest.showBanner('farmer-alert-banner', 'success', 'Application marked as ' + newStatus + '.');
+      };
+
+      function render() {
+        document.getElementById('stat-farmer-jobs').textContent = state.jobs.length;
+        document.getElementById('stat-farmer-apps').textContent = state.applications.length;
+        document.getElementById('stat-farmer-accepted').textContent = state.applications.filter(function (a) { return a.status === 'Accepted'; }).length;
+
+        var jobsList = document.getElementById('farmer-jobs-list');
+        if (state.jobs.length === 0) {
+          jobsList.innerHTML =
+            '<div class="p-8 rounded-md bg-surface-container-lowest border border-outline-variant text-center flex flex-col items-center gap-2">' +
+            '<span class="material-symbols-outlined text-on-surface-variant text-[36px]" aria-hidden="true">inbox</span>' +
+            '<p class="font-title text-title-lg text-on-surface">No jobs posted yet</p>' +
+            '<p class="font-body text-body-md text-on-surface-variant">Use the form on the left to post your first farm job.</p>' +
+            '</div>';
+        } else {
+          jobsList.innerHTML = state.jobs.map(function (job) {
+            return (
+              '<article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
+                '<div class="flex flex-col gap-1.5">' +
+                  '<h3 class="font-title text-title-lg text-on-surface">' + GreenHarvest.escapeHTML(job.title) + '</h3>' +
+                  '<div class="flex flex-wrap items-center gap-4 text-on-surface-variant font-body text-body-md">' +
+                    '<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">location_on</span>' + GreenHarvest.escapeHTML(job.location) + '</span>' +
+                    '<span class="inline-flex items-center gap-1 tabular-nums"><span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">payments</span>₹' + job.salary + '/day</span>' +
+                    '<span class="inline-flex items-center gap-1 tabular-nums"><span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">group</span>' + job.workersNeeded + ' needed</span>' +
+                    '<span class="inline-flex items-center gap-1 tabular-nums"><span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">calendar_today</span>' + GreenHarvest.formatDate(job.date) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<button type="button" onclick="openDeleteJobModal(\'' + job.id + '\')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-error-container text-on-error-container font-label text-label-sm hover:opacity-90 transition-opacity shrink-0">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>' +
+                  '<span>Delete</span>' +
+                '</button>' +
+              '</article>'
+            );
+          }).join('');
+        }
+
+        var appsContainer = document.getElementById('farmer-applications-container');
+        if (state.applications.length === 0) {
+          appsContainer.innerHTML =
+            '<div class="p-8 text-center flex flex-col items-center gap-2">' +
+            '<span class="material-symbols-outlined text-on-surface-variant text-[36px]" aria-hidden="true">assignment</span>' +
+            '<p class="font-title text-title-lg text-on-surface">No applications yet</p>' +
+            '<p class="font-body text-body-md text-on-surface-variant">When farm workers apply to your jobs, they will appear here.</p>' +
+            '</div>';
+        } else {
+          appsContainer.innerHTML =
+            '<table class="w-full text-left border-collapse">' +
+              '<thead class="bg-surface-container-low border-b border-outline-variant">' +
+                '<tr>' +
+                  '<th scope="col" class="px-5 py-3.5 font-label text-label-sm text-on-surface-variant uppercase">Worker</th>' +
+                  '<th scope="col" class="px-5 py-3.5 font-label text-label-sm text-on-surface-variant uppercase">Job Title</th>' +
+                  '<th scope="col" class="px-5 py-3.5 font-label text-label-sm text-on-surface-variant uppercase">Status</th>' +
+                  '<th scope="col" class="px-5 py-3.5 font-label text-label-sm text-on-surface-variant uppercase text-right">Actions</th>' +
+                '</tr>' +
+              '</thead>' +
+              '<tbody class="divide-y divide-outline-variant">' +
+                state.applications.map(function (app) {
+                  return (
+                    '<tr class="hover:bg-surface-container-low transition-colors">' +
+                      '<td class="px-5 py-4">' +
+                        '<div class="font-body text-body-md font-bold text-on-surface">' + GreenHarvest.escapeHTML(app.workerName) + '</div>' +
+                        '<div class="font-mono text-mono-md text-on-surface-variant">' + GreenHarvest.escapeHTML(app.workerPhone) + '</div>' +
+                      '</td>' +
+                      '<td class="px-5 py-4 font-body text-body-md text-on-surface-variant">' + GreenHarvest.escapeHTML(app.jobTitle) + '</td>' +
+                      '<td class="px-5 py-4">' + GreenHarvest.getStatusBadgeHTML(app.status) + '</td>' +
+                      '<td class="px-5 py-4 text-right">' +
+                        '<div class="inline-flex items-center gap-2">' +
+                          '<button type="button" onclick="updateApplicationStatus(\'' + app.id + '\', \'Accepted\')" class="px-3.5 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors">Accept</button>' +
+                          '<button type="button" onclick="updateApplicationStatus(\'' + app.id + '\', \'Rejected\')" class="px-3.5 py-1.5 rounded bg-error text-on-error font-label text-label-sm hover:opacity-90 transition-opacity">Reject</button>' +
+                        '</div>' +
+                      '</td>' +
+                    '</tr>'
+                  );
+                }).join('') +
+              '</tbody>' +
+            '</table>';
+        }
+      }
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,335 @@
+{
+  "entities": {
+    "Farmer": {
+      "title": "Farmer",
+      "description": "Public farm profile without contact PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the farmer owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the farmer.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "farmName": {
+          "type": "string",
+          "description": "Name of the farm.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "location": {
+          "type": "string",
+          "description": "Village or city location.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "name", "farmName", "location", "createdAt", "updatedAt"]
+    },
+    "ContactInfo": {
+      "title": "ContactInfo",
+      "description": "Isolated private PII document containing phone and email.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the record owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "phone": {
+          "type": "string",
+          "description": "10-digit mobile phone number.",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9]{10,15}$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Contact email address.",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "phone", "email", "updatedAt"]
+    },
+    "Worker": {
+      "title": "Worker",
+      "description": "Public farm worker profile without contact PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the worker owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the worker.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "skill": {
+          "type": "string",
+          "description": "Primary agricultural skill.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "location": {
+          "type": "string",
+          "description": "Village or city location.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "name", "skill", "location", "createdAt", "updatedAt"]
+    },
+    "Job": {
+      "title": "Job",
+      "description": "Public farm job posting with zero PII.",
+      "type": "object",
+      "properties": {
+        "farmerId": {
+          "type": "string",
+          "description": "ID of the farmer document that owns this job.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "farmerOwnerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the farmer who posted this job.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "farmerName": {
+          "type": "string",
+          "description": "Display label with farmer and farm name.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "title": {
+          "type": "string",
+          "description": "Job title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "location": {
+          "type": "string",
+          "description": "Village or city where work takes place.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "salary": {
+          "type": "number",
+          "description": "Daily pay in INR (min 100, max 50000)."
+        },
+        "date": {
+          "type": "string",
+          "description": "Start date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "workersNeeded": {
+          "type": "number",
+          "description": "Number of workers needed (min 1, max 500)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "farmerId",
+        "farmerOwnerId",
+        "farmerName",
+        "title",
+        "location",
+        "salary",
+        "date",
+        "workersNeeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Job application linking a worker and a farm job.",
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "description": "Target job document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "jobTitle": {
+          "type": "string",
+          "description": "Snapshot of the job title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "location": {
+          "type": "string",
+          "description": "Snapshot of job location.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "salary": {
+          "type": "number",
+          "description": "Snapshot of daily salary in INR."
+        },
+        "farmerOwnerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the farmer who owns the job.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workerId": {
+          "type": "string",
+          "description": "Worker document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workerOwnerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the worker applying.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workerName": {
+          "type": "string",
+          "description": "Applicant full name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "workerPhone": {
+          "type": "string",
+          "description": "Applicant contact number visible only to applicant, job farmer, or admin.",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9]{10,15}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Accepted", "Rejected"],
+          "description": "Application review status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "jobId",
+        "jobTitle",
+        "location",
+        "salary",
+        "farmerOwnerId",
+        "workerId",
+        "workerOwnerId",
+        "workerName",
+        "workerPhone",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-provisioned admin role marker.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/farmers/{farmerId}": {
+      "schema": { "$ref": "#/entities/Farmer" },
+      "description": "Registered farmer profiles (non-PII fields)."
+    },
+    "/farmers/{farmerId}/private/contact": {
+      "schema": { "$ref": "#/entities/ContactInfo" },
+      "description": "Isolated PII contact details for a farmer."
+    },
+    "/workers/{workerId}": {
+      "schema": { "$ref": "#/entities/Worker" },
+      "description": "Registered worker profiles (non-PII fields)."
+    },
+    "/workers/{workerId}/private/contact": {
+      "schema": { "$ref": "#/entities/ContactInfo" },
+      "description": "Isolated PII contact details for a worker."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/Job" },
+      "description": "Public agricultural job postings."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Worker applications to farm jobs."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin role lookup collection."
+    }
+  }
+}

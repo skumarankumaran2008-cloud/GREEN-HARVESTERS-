@@ -1,0 +1,383 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Reusable Global Primitives
+    // ------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(ownerUid) {
+      return isVerifiedUser() && request.auth.uid == ownerUid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'skumarankumaran2008@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ------------------------------------------------------------------
+    // Validation Blueprints (called on both create and update)
+    // ------------------------------------------------------------------
+    function isValidFarmer(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'farmName', 'location', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'farmName', 'location', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.farmName is string && data.farmName.size() >= 1 && data.farmName.size() <= 120
+        && data.location is string && data.location.size() >= 1 && data.location.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorker(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'skill', 'location', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'skill', 'location', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.skill is string && data.skill.size() >= 1 && data.skill.size() <= 120
+        && data.location is string && data.location.size() >= 1 && data.location.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidContactInfo(data) {
+      return data.keys().hasAll(['ownerId', 'phone', 'email', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'phone', 'email', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.phone is string && data.phone.size() >= 10 && data.phone.size() <= 15 && data.phone.matches('^[0-9]{10,15}$')
+        && data.email is string && data.email.size() <= 160
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidJob(data) {
+      return data.keys().hasAll([
+          'farmerId',
+          'farmerOwnerId',
+          'farmerName',
+          'title',
+          'location',
+          'salary',
+          'date',
+          'workersNeeded',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'farmerId',
+          'farmerOwnerId',
+          'farmerName',
+          'title',
+          'location',
+          'salary',
+          'date',
+          'workersNeeded',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.farmerId)
+        && isValidId(data.farmerOwnerId)
+        && data.farmerName is string && data.farmerName.size() >= 1 && data.farmerName.size() <= 200
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.location is string && data.location.size() >= 1 && data.location.size() <= 120
+        && data.salary is number && data.salary >= 100 && data.salary <= 50000
+        && data.date is string && data.date.size() == 10 && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.workersNeeded is number && data.workersNeeded >= 1 && data.workersNeeded <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidApplication(data) {
+      return data.keys().hasAll([
+          'jobId',
+          'jobTitle',
+          'location',
+          'salary',
+          'farmerOwnerId',
+          'workerId',
+          'workerOwnerId',
+          'workerName',
+          'workerPhone',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'jobId',
+          'jobTitle',
+          'location',
+          'salary',
+          'farmerOwnerId',
+          'workerId',
+          'workerOwnerId',
+          'workerName',
+          'workerPhone',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.jobId)
+        && data.jobTitle is string && data.jobTitle.size() >= 1 && data.jobTitle.size() <= 120
+        && data.location is string && data.location.size() >= 1 && data.location.size() <= 120
+        && data.salary is number && data.salary >= 100 && data.salary <= 50000
+        && isValidId(data.farmerOwnerId)
+        && isValidId(data.workerId)
+        && isValidId(data.workerOwnerId)
+        && data.workerName is string && data.workerName.size() >= 1 && data.workerName.size() <= 100
+        && data.workerPhone is string && data.workerPhone.size() >= 10 && data.workerPhone.size() <= 15 && data.workerPhone.matches('^[0-9]{10,15}$')
+        && (data.status == 'Pending' || data.status == 'Accepted' || data.status == 'Rejected')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ------------------------------------------------------------------
+    // Admins Collection (server-managed only; clients cannot escalate)
+    // ------------------------------------------------------------------
+    match /admins/{uid} {
+      allow get: if isVerifiedUser() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Seed Sentinel (tracks one-time sample data initialization)
+    // ------------------------------------------------------------------
+    match /meta/{docId} {
+      allow get: if isAdmin() && docId == 'seed';
+      allow list: if false;
+      allow create: if isAdmin()
+        && docId == 'seed'
+        && incoming().keys().hasAll(['seededBy', 'seededAt'])
+        && incoming().keys().hasOnly(['seededBy', 'seededAt'])
+        && incoming().seededBy == request.auth.uid
+        && incoming().seededAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Farmers Collection (PII isolated under /private/contact)
+    // ------------------------------------------------------------------
+    match /farmers/{farmerId} {
+      allow get: if isVerifiedUser() && isValidId(farmerId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(farmerId)
+        && isValidFarmer(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (incoming().ownerId == request.auth.uid || isAdmin());
+
+      allow update: if isVerifiedUser()
+        && isValidId(farmerId)
+        && isValidFarmer(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (isOwner(existing().ownerId) || isAdmin())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'farmName', 'location', 'updatedAt']);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(farmerId)
+        && (isOwner(existing().ownerId) || isAdmin());
+
+      // Isolated PII subcollection
+      match /private/{docId} {
+        allow get: if isVerifiedUser()
+          && isValidId(farmerId)
+          && docId == 'contact'
+          && (existing().ownerId == request.auth.uid || isAdmin());
+        allow list: if false;
+
+        allow create: if isVerifiedUser()
+          && isValidId(farmerId)
+          && docId == 'contact'
+          && isValidContactInfo(incoming())
+          && incoming().updatedAt == request.time
+          && (incoming().ownerId == request.auth.uid || isAdmin())
+          && existsAfter(/databases/$(database)/documents/farmers/$(farmerId));
+
+        allow update: if isVerifiedUser()
+          && isValidId(farmerId)
+          && docId == 'contact'
+          && isValidContactInfo(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time
+          && (isOwner(existing().ownerId) || isAdmin())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['phone', 'email', 'updatedAt']);
+
+        allow delete: if isVerifiedUser()
+          && isValidId(farmerId)
+          && docId == 'contact'
+          && (isOwner(existing().ownerId) || isAdmin());
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // Workers Collection (PII isolated under /private/contact)
+    // ------------------------------------------------------------------
+    match /workers/{workerId} {
+      allow get: if isVerifiedUser() && isValidId(workerId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(workerId)
+        && isValidWorker(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (incoming().ownerId == request.auth.uid || isAdmin());
+
+      allow update: if isVerifiedUser()
+        && isValidId(workerId)
+        && isValidWorker(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (isOwner(existing().ownerId) || isAdmin())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'skill', 'location', 'updatedAt']);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(workerId)
+        && (isOwner(existing().ownerId) || isAdmin());
+
+      // Isolated PII subcollection
+      match /private/{docId} {
+        allow get: if isVerifiedUser()
+          && isValidId(workerId)
+          && docId == 'contact'
+          && (existing().ownerId == request.auth.uid || isAdmin());
+        allow list: if false;
+
+        allow create: if isVerifiedUser()
+          && isValidId(workerId)
+          && docId == 'contact'
+          && isValidContactInfo(incoming())
+          && incoming().updatedAt == request.time
+          && (incoming().ownerId == request.auth.uid || isAdmin())
+          && existsAfter(/databases/$(database)/documents/workers/$(workerId));
+
+        allow update: if isVerifiedUser()
+          && isValidId(workerId)
+          && docId == 'contact'
+          && isValidContactInfo(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time
+          && (isOwner(existing().ownerId) || isAdmin())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['phone', 'email', 'updatedAt']);
+
+        allow delete: if isVerifiedUser()
+          && isValidId(workerId)
+          && docId == 'contact'
+          && (isOwner(existing().ownerId) || isAdmin());
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // Jobs Collection (Public job board — strictly NO PII)
+    // ------------------------------------------------------------------
+    match /jobs/{jobId} {
+      allow get: if isValidId(jobId) && existing().workersNeeded >= 1;
+      allow list: if existing().workersNeeded >= 1;
+
+      allow create: if isVerifiedUser()
+        && isValidId(jobId)
+        && isValidJob(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            incoming().farmerOwnerId == request.auth.uid
+            && exists(/databases/$(database)/documents/farmers/$(incoming().farmerId))
+            && get(/databases/$(database)/documents/farmers/$(incoming().farmerId)).data.ownerId == request.auth.uid
+          )
+        );
+
+      allow update: if isVerifiedUser()
+        && isValidId(jobId)
+        && isValidJob(incoming())
+        && incoming().farmerId == existing().farmerId
+        && incoming().farmerOwnerId == existing().farmerOwnerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (isOwner(existing().farmerOwnerId) || isAdmin())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['farmerName', 'title', 'location', 'salary', 'date', 'workersNeeded', 'updatedAt']);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(jobId)
+        && (isOwner(existing().farmerOwnerId) || isAdmin());
+    }
+
+    // ------------------------------------------------------------------
+    // Applications Collection (Owner worker, job farmer, or admin only)
+    // ------------------------------------------------------------------
+    match /applications/{applicationId} {
+      allow get: if isVerifiedUser()
+        && isValidId(applicationId)
+        && (existing().workerOwnerId == request.auth.uid || existing().farmerOwnerId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && (existing().workerOwnerId == request.auth.uid || existing().farmerOwnerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(applicationId)
+        && isValidApplication(incoming())
+        && incoming().status == 'Pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/jobs/$(incoming().jobId))
+        && (
+          isAdmin() || (
+            incoming().workerOwnerId == request.auth.uid
+            && get(/databases/$(database)/documents/jobs/$(incoming().jobId)).data.farmerOwnerId == incoming().farmerOwnerId
+          )
+        );
+
+      allow update: if isVerifiedUser()
+        && isValidId(applicationId)
+        && isValidApplication(incoming())
+        && incoming().jobId == existing().jobId
+        && incoming().workerId == existing().workerId
+        && incoming().workerOwnerId == existing().workerOwnerId
+        && incoming().farmerOwnerId == existing().farmerOwnerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+          (
+            isOwner(existing().farmerOwnerId)
+            && existing().status == 'Pending'
+            && (incoming().status == 'Accepted' || incoming().status == 'Rejected')
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(applicationId)
+        && (isOwner(existing().workerOwnerId) || isOwner(existing().farmerOwnerId) || isAdmin());
+    }
+  }
+}
